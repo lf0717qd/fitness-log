@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Grand Luxury Tree · 3D 粒子圣诞树</title>
+    <meta name="description" content="五款可以手动切换的 3D 粒子圣诞树。">
+    <meta name="theme-color" content="#050914">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./css/showcase.css">
+    <script type="module" src="./js/showcase.js"></script>
+</head>
+<body class="is-booting">
+    <main id="stage" aria-label="圣诞树画面"></main>
+
+    <h1 id="showcase-heading" aria-hidden="true">Merry Christmas</h1>
+
+    <div id="transition-veil" aria-hidden="true">
+        <div class="veil-glow"></div>
+        <div class="veil-copy">
+            <span></span>
+            <p>正在换一盏灯…</p>
+        </div>
+    </div>
+
+    <section id="tree-controls" aria-label="圣诞树控制">
+        <div class="control-row">
+            <button class="glass-button is-active" id="tree-btn" type="button" aria-pressed="true">聚成树</button>
+            <button class="glass-button" id="scatter-btn" type="button" aria-pressed="false">散开</button>
+            <button class="glass-button theme-button" id="theme-btn" type="button" aria-haspopup="dialog">
+                <span>切换风格</span>
+                <b id="theme-code">A</b>
+            </button>
+        </div>
+        <p class="control-hint">点下方按钮切换聚散 · 只在你点选时切换风格</p>
+    </section>
+
+    <div id="theme-sheet" aria-hidden="true">
+        <button class="sheet-backdrop" id="sheet-backdrop" type="button" aria-label="关闭风格选择"></button>
+        <section class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+            <header class="sheet-header">
+                <div>
+                    <span>CHOOSE A MOOD</span>
+                    <h2 id="sheet-title">今天想要哪一种光？</h2>
+                </div>
+                <button id="sheet-close" type="button" aria-label="关闭">✕</button>
+            </header>
+
+            <div class="theme-list">
+                <button class="theme-option" type="button" data-theme="gold" style="--dot1:#ffe7ae;--dot2:#d58a2e">
+                    <span class="theme-letter">A</span>
+                    <span class="theme-copy"><strong>暖金流星</strong><small>金红光点 · 温柔雾光</small></span>
+                    <i></i>
+                </button>
+                <button class="theme-option" type="button" data-theme="aurora" style="--dot1:#77f5df;--dot2:#6d6cff">
+                    <span class="theme-letter">B</span>
+                    <span class="theme-copy"><strong>极光秘境</strong><small>青蓝极光 · 紫色水晶</small></span>
+                    <i></i>
+                </button>
+                <button class="theme-option" type="button" data-theme="ice" style="--dot1:#ffffff;--dot2:#66bce9">
+                    <span class="theme-letter">C</span>
+                    <span class="theme-copy"><strong>冰晶白雪</strong><small>冰蓝雪夜 · 银白螺旋</small></span>
+                    <i></i>
+                </button>
+                <button class="theme-option" type="button" data-theme="cyber" style="--dot1:#64f8ff;--dot2:#ff4fce">
+                    <span class="theme-letter">D</span>
+                    <span class="theme-copy"><strong>赛博霓虹</strong><small>电光网格 · 未来星环</small></span>
+                    <i></i>
+                </button>
+                <button class="theme-option" type="button" data-theme="galaxy" style="--dot1:#fff4cc;--dot2:#42cfa1">
+                    <span class="theme-letter">E</span>
+                    <span class="theme-copy"><strong>银河杉树</strong><small>高密度星尘 · 写实杉树</small></span>
+                    <i></i>
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <div id="boot-loader" role="status">
+        <div class="boot-star">✦</div>
+        <div class="boot-title">正在点亮圣诞树</div>
+        <div class="boot-progress"><i></i></div>
+        <p id="boot-message">准备第一盏灯…</p>
+    </div>
+</body>
+</html>
